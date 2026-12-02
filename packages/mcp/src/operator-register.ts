@@ -312,20 +312,23 @@ export class OperatorRegister {
 
   /** Aggregate figures for a filtered slice of the register. */
   stats(query: Omit<OperatorSearch, "limit" | "offset"> = {}) {
-    const items = this.match(query);
-    const vehicles = items.map((l) => l.vehiclesAuthorised).filter((v): v is number => v !== null).sort((a, b) => a - b);
-    const sum = vehicles.reduce((a, b) => a + b, 0);
-    return {
-      licences: items.length,
-      withCompanyNumber: items.filter((l) => l.companyNumber).length,
-      distinctCompanies: new Set(items.map((l) => l.companyNumber).filter(Boolean)).size,
-      vehiclesAuthorisedTotal: sum,
-      vehiclesAuthorisedMedian: vehicles.length ? vehicles[Math.floor((vehicles.length - 1) / 2)]! : null,
-      byFleetSize: tally(items, (l) => fleetBand(l.vehiclesAuthorised)),
-      byRegion: tally(items, (l) => l.region),
-      byLicenceType: tally(items, (l) => l.licenceType),
-      byStatus: tally(items, (l) => l.status),
-      topPostcodeAreas: Object.fromEntries(Object.entries(tally(items, (l) => l.postcodeArea)).slice(0, 20)),
-    };
+    return summarise(this.match(query));
   }
+}
+
+/** Aggregate figures for any list of licences. */
+export function summarise(items: readonly OperatorLicence[]) {
+  const vehicles = items.map((l) => l.vehiclesAuthorised).filter((v): v is number => v !== null).sort((a, b) => a - b);
+  return {
+    licences: items.length,
+    withCompanyNumber: items.filter((l) => l.companyNumber).length,
+    distinctCompanies: new Set(items.map((l) => l.companyNumber).filter(Boolean)).size,
+    vehiclesAuthorisedTotal: vehicles.reduce((a, b) => a + b, 0),
+    vehiclesAuthorisedMedian: vehicles.length ? vehicles[Math.floor((vehicles.length - 1) / 2)]! : null,
+    byFleetSize: tally(items, (l) => fleetBand(l.vehiclesAuthorised)),
+    byRegion: tally(items, (l) => l.region),
+    byLicenceType: tally(items, (l) => l.licenceType),
+    byStatus: tally(items, (l) => l.status),
+    topPostcodeAreas: Object.fromEntries(Object.entries(tally(items, (l) => l.postcodeArea)).slice(0, 20)),
+  };
 }

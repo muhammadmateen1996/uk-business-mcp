@@ -4,6 +4,7 @@
   "workspaces": ["packages/validators", "packages/mcp"],
   "scripts": {
     "build": "npm run build -w uk-business-validators && npm run build -w uk-business-mcp",
+    "dataset": "node dataset/build.mjs",
     "test": "vitest run",
     "typecheck": "tsc -p packages/validators && tsc -p packages/mcp --noEmit"
   },
