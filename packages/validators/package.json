@@ -1,0 +1,44 @@
+{
+  "name": "uk-business-validators",
+  "version": "0.1.0",
+  "description": "Offline validation for UK postcodes, VAT numbers, Companies House numbers and operator licence numbers. Zero dependencies.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p ."
+  },
+  "keywords": [
+    "uk",
+    "postcode",
+    "vat",
+    "hmrc",
+    "companies-house",
+    "company-number",
+    "operator-licence",
+    "validation"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muhammadmateen1996/uk-business-mcp.git",
+    "directory": "packages/validators"
+  },
+  "homepage": "https://github.com/muhammadmateen1996/uk-business-mcp/tree/main/packages/validators#readme",
+  "author": "Muhammad Mateen"
+}

@@ -1,0 +1,54 @@
+{
+  "name": "uk-business-mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.muhammadmateen1996/uk-business-mcp",
+  "description": "MCP server for UK business data: Companies House, the GB vehicle operator licence register, postcodes and HMRC VAT checks.",
+  "type": "module",
+  "bin": {
+    "uk-business-mcp": "dist/index.js"
+  },
+  "main": "./dist/server.js",
+  "types": "./dist/server.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p . && chmod +x dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "uk",
+    "companies-house",
+    "operator-licence",
+    "haulage",
+    "logistics",
+    "postcode",
+    "vat",
+    "hmrc"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "uk-business-validators": "^0.1.0",
+    "zod": "^4.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muhammadmateen1996/uk-business-mcp.git",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://github.com/muhammadmateen1996/uk-business-mcp#readme",
+  "author": "Muhammad Mateen"
+}

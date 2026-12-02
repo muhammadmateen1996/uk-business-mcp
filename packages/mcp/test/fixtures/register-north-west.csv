@@ -1,0 +1,7 @@
+Licence Number,Licence Type,Licence Status,Operator Name,Operator Type,Company Reg Num,Correspondence Address,OC Address,Number of Vehicles Authorised,Number of Trailers Authorised,Geographic Region,Transport Manager Name
+OC1000001,Standard National,Valid,"SWIFT SAMEDAY COURIERS LTD",Limited Company,4766814,"Unit 3, M1 House, Leeds, LS9 0PS","Yard 2, Wakefield WF1 1AA",6,0,North West,Jane Example
+OC1000001,Standard National,Valid,"SWIFT SAMEDAY COURIERS LTD",Limited Company,4766814,"Unit 3, M1 House, Leeds, LS9 0PS","Depot, Leeds LS10 1AB",6,0,North West,Jane Example
+OC1000002,Restricted,Valid,BUILDER BOB,Sole Trader,,"1 High St, Liverpool L1 1AA","1 High St, Liverpool L1 1AA",1,0,North West,
+OC1000003,Standard International,Valid,"NORTHERN HAULAGE ""PLC""",Limited Company,SC 12345,"Big Depot, Preston PR1 2AB","Big Depot, Preston PR1 2AB",120,80,North West,John Example
+PC1000004,Standard National,Valid,CITY COACHES LTD,Limited Company,01234567,"Coach Way, Manchester M1 1AE","Coach Way, Manchester M1 1AE",14,0,North West,
+OC1000005,Standard National,Surrendered,GONE LTD,Limited Company,07654321,"Old Yard, Bolton BL1 1AA",,3,0,North West,

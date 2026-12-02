@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.muhammadmateen1996/uk-business-mcp",
+  "description": "UK business data: Companies House, the GB vehicle operator licence register, postcodes and HMRC VAT checks.",
+  "repository": { "url": "https://github.com/muhammadmateen1996/uk-business-mcp", "source": "github", "subfolder": "packages/mcp" },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "uk-business-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "COMPANIES_HOUSE_API_KEY", "description": "Free Companies House REST API key", "isRequired": false, "isSecret": true },
+        { "name": "HMRC_CLIENT_ID", "description": "HMRC Developer Hub client ID for 'Check a UK VAT number'", "isRequired": false, "isSecret": false },
+        { "name": "HMRC_CLIENT_SECRET", "description": "HMRC Developer Hub client secret", "isRequired": false, "isSecret": true },
+        { "name": "UK_OPERATOR_REGISTER", "description": "Comma-separated CSV files, folders or URLs of the operator licence register to load at start", "isRequired": false, "isSecret": false }
+      ]
+    }
+  ]
+}
