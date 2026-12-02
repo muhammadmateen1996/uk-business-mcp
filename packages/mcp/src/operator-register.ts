@@ -71,7 +71,7 @@ const ALIASES: Record<Field, string[]> = {
   vehiclesAuthorised: ["numberofvehiclesauthorised", "vehiclesauthorised", "totalauthvehicles", "totalauthorisedvehicles"],
   trailersAuthorised: ["numberoftrailersauthorised", "trailersauthorised", "totalauthtrailers", "totalauthorisedtrailers"],
   vehiclesSpecified: ["vehiclesspecified", "numberofvehiclesspecified"],
-  companyNumber: ["companyregnum", "companyregistrationnumber", "companynumber", "companyno", "regno"],
+  companyNumber: ["companyregnumber", "companyregnum", "companyregistrationnumber", "companynumber", "companyno", "regno"],
   region: ["geographicregion", "trafficarea", "region"],
   grantedOn: ["dateofgrant", "grantdate", "granteddate", "dategranted", "licencegrantdate"],
   continuationDate: ["continuationdate", "dateofcontinuation", "expirydate", "reviewdate"],
@@ -119,6 +119,13 @@ function int(value: string | undefined): number | null {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
+/** The DVSA export writes statuses as codes ("lsts_valid"); older files wrote "Valid". */
+function tidyStatus(value: string | undefined): string | null {
+  if (!value) return null;
+  const word = value.replace(/^lsts_/i, "").replace(/_/g, " ").trim();
+  return word ? word[0]!.toUpperCase() + word.slice(1).toLowerCase() : null;
+}
+
 function lastPostcode(address: string | null): string | null {
   const all = findPostcodes(address);
   return all[all.length - 1] ?? null;
@@ -141,7 +148,7 @@ export function interpretRow(row: readonly string[], map: HeaderMap): OperatorLi
     licenceNumber,
     category: licenceNumber.startsWith("O") ? "goods" : licenceNumber.startsWith("P") ? "psv" : "unknown",
     licenceType: get("licenceType") ?? null,
-    status: get("licenceStatus") ?? null,
+    status: tidyStatus(get("licenceStatus")),
     operatorName,
     operatorType: get("operatorType") ?? null,
     companyNumber: normaliseCompanyNumber(get("companyNumber")),
