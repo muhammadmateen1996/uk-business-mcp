@@ -22,6 +22,17 @@ describe("mapHeaders", () => {
     expect(map.missing).toEqual([]);
     expect(map.columns.vehiclesAuthorised).toBe(2);
   });
+  it("maps the live DVSA export header (December 2026)", () => {
+    const header = "GeographicRegion,LicenceNumber,LicenceType,OperatorName,OperatorType,CorrespondenceAddress,OCAddress,TransportManager,NumberOfVehiclesAuthorised,NumberOfTrailersAuthorised,VehiclesSpecified,TrailersSpecified,DirectorOrPartner,LicenceStatus,ContinuationDate,CompanyRegNumber".split(",");
+    const map = mapHeaders(header);
+    expect(map.missing).toEqual([]);
+    expect(map.columns).toMatchObject({ region: 0, licenceNumber: 1, operatingCentreAddress: 6, vehiclesAuthorised: 8, licenceStatus: 13, continuationDate: 14, companyNumber: 15 });
+  });
+  it("tidies the DVSA status codes", async () => {
+    const register = new OperatorRegister();
+    register.ingestCsv("LicenceNumber,OperatorName,LicenceStatus\nOB1,A LTD,lsts_valid\nOB2,B LTD,lsts_curtailed\nOB3,C LTD,Valid\n", "inline");
+    expect(["OB1", "OB2", "OB3"].map((n) => register.get(n)?.status)).toEqual(["Valid", "Curtailed", "Valid"]);
+  });
   it("reports a file that is not the register", () => {
     expect(mapHeaders(["foo", "bar"]).missing).toEqual(["licenceNumber", "operatorName"]);
   });

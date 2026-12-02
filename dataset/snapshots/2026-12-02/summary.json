@@ -1,0 +1,200 @@
+{
+  "snapshot": "2026-12-02",
+  "sources": [
+    {
+      "source": "OLBSLicenceReport_East of England.csv",
+      "rows": 33345,
+      "licences": 13165,
+      "skipped": 0
+    },
+    {
+      "source": "OLBSLicenceReport_London and the South East of England.csv",
+      "rows": 19962,
+      "licences": 7915,
+      "skipped": 0
+    },
+    {
+      "source": "OLBSLicenceReport_North East of England.csv",
+      "rows": 27034,
+      "licences": 10285,
+      "skipped": 0
+    },
+    {
+      "source": "OLBSLicenceReport_North West of England.csv",
+      "rows": 25102,
+      "licences": 9393,
+      "skipped": 0
+    },
+    {
+      "source": "OLBSLicenceReport_Scotland.csv",
+      "rows": 15756,
+      "licences": 5639,
+      "skipped": 0
+    },
+    {
+      "source": "OLBSLicenceReport_Wales.csv",
+      "rows": 11639,
+      "licences": 4721,
+      "skipped": 0
+    },
+    {
+      "source": "OLBSLicenceReport_West Midlands.csv",
+      "rows": 20671,
+      "licences": 8102,
+      "skipped": 0
+    },
+    {
+      "source": "OLBSLicenceReport_West of England.csv",
+      "rows": 26411,
+      "licences": 9818,
+      "skipped": 0
+    }
+  ],
+  "validGoodsLicences": 63988,
+  "standardGoodsLicences": 33341,
+  "standardWith1to10Vehicles": 25415,
+  "standardWith1to10VehiclesPct": 76.2,
+  "goods": {
+    "licences": 63988,
+    "withCompanyNumber": 50895,
+    "distinctCompanies": 45237,
+    "vehiclesAuthorisedTotal": 602794,
+    "vehiclesAuthorisedMedian": 3,
+    "byFleetSize": {
+      "0": 1,
+      "1": 13389,
+      "2-5": 30794,
+      "6-10": 9697,
+      "11-25": 6061,
+      "26-50": 2347,
+      "51-100": 1053,
+      "101+": 646
+    },
+    "byRegion": {
+      "East of England": 12448,
+      "North East of England": 9556,
+      "West of England": 9223,
+      "North West of England": 8606,
+      "West Midlands": 7632,
+      "London and the South East of England": 7193,
+      "Scotland": 5064,
+      "Wales": 4266
+    },
+    "byLicenceType": {
+      "Restricted": 30647,
+      "Standard National": 23567,
+      "Standard International": 9774
+    },
+    "byStatus": {
+      "Valid": 63517,
+      "Curtailed": 471
+    },
+    "topPostcodeAreas": {
+      "B": 1964,
+      "S": 1489,
+      "PE": 1397,
+      "LE": 1341,
+      "DN": 1338,
+      "DE": 1206,
+      "NG": 1099,
+      "NN": 1072,
+      "CM": 1020,
+      "CV": 1016,
+      "IP": 1011,
+      "SA": 1010,
+      "BS": 987,
+      "SY": 907,
+      "M": 901,
+      "ST": 859,
+      "ME": 836,
+      "CF": 831,
+      "NE": 831,
+      "YO": 816
+    }
+  },
+  "standard": {
+    "licences": 33341,
+    "withCompanyNumber": 26631,
+    "distinctCompanies": 23029,
+    "vehiclesAuthorisedTotal": 453551,
+    "vehiclesAuthorisedMedian": 4,
+    "byFleetSize": {
+      "0": 1,
+      "1": 4155,
+      "2-5": 15061,
+      "6-10": 6199,
+      "11-25": 4482,
+      "26-50": 1973,
+      "51-100": 916,
+      "101+": 554
+    },
+    "byRegion": {
+      "East of England": 6935,
+      "North East of England": 5137,
+      "West of England": 4578,
+      "North West of England": 4265,
+      "West Midlands": 4176,
+      "London and the South East of England": 3479,
+      "Scotland": 2779,
+      "Wales": 1992
+    },
+    "byLicenceType": {
+      "Standard National": 23567,
+      "Standard International": 9774
+    },
+    "byStatus": {
+      "Valid": 33034,
+      "Curtailed": 307
+    },
+    "topPostcodeAreas": {
+      "B": 1052,
+      "DN": 887,
+      "PE": 823,
+      "LE": 811,
+      "S": 782,
+      "DE": 708,
+      "IP": 648,
+      "CV": 615,
+      "NG": 610,
+      "NN": 605,
+      "RM": 556,
+      "BS": 496,
+      "WV": 490,
+      "CM": 465,
+      "M": 458,
+      "ST": 449,
+      "SA": 446,
+      "SY": 442,
+      "WA": 420,
+      "ME": 417
+    }
+  },
+  "standardByOnsRegion": {
+    "South East": 4171,
+    "West Midlands": 4098,
+    "East of England": 4038,
+    "East Midlands": 3505,
+    "North West": 3422,
+    "Yorkshire and The Humber": 3398,
+    "South West": 2801,
+    "Scotland": 2718,
+    "Wales": 1945,
+    "London": 1423,
+    "North East": 1020,
+    "unknown": 802
+  },
+  "goodsByOnsRegion": {
+    "South East": 8442,
+    "East of England": 7618,
+    "West Midlands": 7484,
+    "North West": 7043,
+    "Yorkshire and The Humber": 6326,
+    "East Midlands": 6005,
+    "South West": 5806,
+    "Scotland": 4970,
+    "Wales": 4196,
+    "London": 2860,
+    "North East": 1959,
+    "unknown": 1279
+  }
+}
